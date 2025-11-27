@@ -1,0 +1,69 @@
+1)WAQTD DETIALS OF EMPLS WHO ARE EARNING SALARY GREATER THAN ALL THE SALESMAN.
+SELECT * FROM emp1 WHERE sal > ALL (
+SELECT sal  FROM emp1 WHERE job = 'Salesman'
+);
+ 2)WAQTD DETAILS OF EMPLS WHO ARE HIRED AFTER ALL THE CLERK’S.
+SELECT * FROM emp1 WHERE hiredate > ALL (
+SELECT hiredate FROM emp1 WHERE job = 'Clerk'
+);
+3)WAQTD ENAME, SAL OF ALL THE EMPLS IF THEY ARE EARNING SAL LESS THAN ATLEAST A MANAGER.
+SELECT ename, sal FROM emp1 WHERE sal < ANY (
+SELECT sal FROM emp1 WHERE job = 'Manager'
+);
+4)WAQTD NAME, HIREDATE OF EMP HIRED BEFORE ALL THE MANAGERS.
+SELECT ename, hiredate FROM emp1 WHERE hiredate < ALL (
+SELECT hiredate FROM emp1 WHERE job = 'Manager'
+);
+5)WAQTD NAME OF EMP HIRED AFTER ALL THE MANAGER AND SAL GREATER THAN ALL THE CLERKS.
+SELECT ename FROM emp1 WHERE hiredate > ALL (
+SELECT hiredate FROM emp1 WHERE job = 'Manager'
+)
+AND sal > ALL (SELECT sal FROM emp1 WHERE job = 'Clerk'
+);
+6)WAQTD DETAILS OF EMPLS WORKING AS CLERK AND HIRED BEFORE ATLEAST A
+SALESMAN.
+SELECT * FROM emp1 WHERE job = 'Clerk'
+  AND hiredate < ANY ( SELECT hiredate 
+FROM emp1 WHERE job = 'Salesman'
+);
+7)WAQTD NAMES IF EMP HIRED AFTER ALL THE EMPLS OF DEPT 10.
+SELECT ename FROM emp1
+WHERE hiredate > ALL (SELECT hiredate
+ FROM emp1 WHERE deptno = 10
+);
+ 8)WAQTD DNAMES ALONG WITH THE NO. OF EMPLS WORKING IN EACH DEPT.
+SELECT d.dname, COUNT(e.empID) AS num_of_emps
+FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+GROUP BY d.dname;
+9)WAQTD DNAME ALONG WITH THE MINIMUM SALARY AND MAXIMUM SALARY OF THAT DEPTS WHERE ATLEAST 5 EMPLS ARE WORKING.
+SELECT d.dname, MIN(e.sal) AS min_salary, MAX(e.sal) AS max_salary
+FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+GROUP BY d.dname
+HAVING COUNT(e.empID) >= 5;
+ 10)WAQTD EMP DETAILS, DEPT DETAILS IF EMPLS ARE HIRED AFTER CLARK.
+SELECT e.*, d.* FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE e.hiredate > ( SELECT hiredate
+FROM emp1 WHERE ename = 'Clark'
+);
+11)WAQTD NAMES, LOC OF THE EMPLS.
+SELECT e.ename, d.loc FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno;
+12)WAQTD DNAME, SAL OF ALL THE EMPLS WHOSE SALARY IS GREATER THAN 2340.
+SELECT d.dname, e.sal FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE e.sal > 2340;
+13)WAQTD DNAME, EMPNO OF ALL THE EMPLS WHOSE EMPLNO ARE 7839,7902 AND ARE WORKING IN LOC NEW YORK.
+SELECT d.dname, e.empID FROM emp1 e
+JOIN dept d ON e.deptno = d.deptno
+WHERE e.empID IN (7839, 7902)
+  AND d.loc = 'New York';
+14)WAQTD ENAME, SAL WHO ARE WORKING IN ‘ACCOUNTING’ DEPARTMENT USING NATURAL JOIN.
+SELECT ename, sal FROM emp1 NATURAL JOIN dept WHERE dname = 'Accounting';
+SELECT ename, sal FROM emp1 NATURAL JOIN dept WHERE dname = 'Accounting';
+15)Find the number of employees in each department using natural join.
+SELECT dname, COUNT(empID) AS num_of_emps FROM emp1
+NATURAL JOIN dept GROUP BY dname;
+
